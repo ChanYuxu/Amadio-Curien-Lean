@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "StableBifiniteness.third_iff",
+    "StableBifiniteness.amadio_curien",
+    "StableBifiniteness.amadio_curien_mathlib",
+    "StableBifiniteness.OneStep.one_step"
+  ],
+  "definition_names": [
+    "StableBifiniteness.Hom.space",
+    "StableBifiniteness.OneStep.meetCpo"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,157 @@
+version: "v0.4"
+project:
+  name: "The Amadio–Curien problem and the third stable endomorphism space"
+  description: >-
+    For a pointed meet-cpo D, iterate the space of Scott-continuous endomaps
+    preserving compatible binary meets, ordered by Berry's stable order.
+    The third iterate is ω-algebraic exactly when D is ω-algebraic and
+    stably bifinite. The countably based stable bifinites form the greatest
+    cartesian closed full subcategory of the ω-algebraic meet-cpos, both for
+    these maps and for maps with least inputs. A countable bounded-complete
+    example of height two fails stable bifiniteness and the finite closure
+    condition (MI)∞, yet its first endomorphism space is ω-algebraic.
+    Under both conventions its second space has at least continuum many
+    compact elements. Whether the second iterate suffices for the
+    characterization remains open here.
+  authors: ["Yuxu Chen"]
+  responsible_maintainers: ["Yuxu Chen"]
+  license: "Apache-2.0"
+repository:
+  role: substantive-development
+classification:
+  arxiv: ["math.CT", "cs.LO"]
+  msc2020: ["06B35", "18D15", "68Q55"]
+sources:
+  - title: "The Amadio–Curien problem"
+    authors: ["Yuxu Chen"]
+    type: paper
+    relationship: formalizes
+    id: "sha256:5fd88d6feadd54b5c4688aa77f2ee82440493b767ebee2b1db2fb8c9aa1fa8f6"
+    location: "Unpublished three-iterate manuscript, 12 December 2026, Theorems 1.1, 1.2 and 1.3"
+    note: >-
+      The identifier is the SHA-256 of the author's TeX source. The manuscript is
+      private and cannot be inspected from this repository. The mathematical
+      statements and their definitions are given in Challenge.lean.
+    author_endorsement: participated
+  - title: "Bifinite Domains: Stable Case"
+    authors: ["Roberto M. Amadio"]
+    type: paper
+    relationship: background
+    location: "Category Theory and Computer Science, LNCS 530 (1991), 16–33"
+    note: "The question about stable bifinites and cartesian closedness."
+  - title: "Domains and Lambda-Calculi"
+    authors: ["Roberto M. Amadio", "Pierre-Louis Curien"]
+    id: "https://doi.org/10.1017/CBO9780511983504.014"
+    type: book
+    relationship: background
+    location: "Cambridge University Press, 1998, Chapter 12, §§12.1–12.2 and 12.4, especially the question following Exercise 12.4.11"
+    note: "The two conventions for stability, stable bifiniteness and the finite closure question."
+  - title: "On an open problem of Amadio and Curien: The finite antichain condition"
+    authors: ["Guo-Qiang Zhang", "Ying Jiang"]
+    id: "https://doi.org/10.1016/j.ic.2005.06.001"
+    type: paper
+    relationship: background
+    location: "Information and Computation 202 (2005), 87–103"
+    note: "Earlier necessary conditions on compact elements."
+  - title: "A partial solution to an open problem of Amadio and Curien"
+    authors: ["Xiaoyong Xi", "Jinbo Yang", "Hui Kou"]
+    id: "https://doi.org/10.1016/j.ic.2018.04.003"
+    type: paper
+    relationship: background
+    location: "Information and Computation 260 (2018), 126–134"
+    note: "Earlier work on subcategories containing the diamond lattice."
+related_formalizations:
+  - id: "sha256:dbc6558f9f18842c8cf70d5fc4bf16660dbe1b5ebe463c1d1359334c80906989"
+    relationship: adapts
+    note: >-
+      The author's single-file Lean development AmadioCurien.lean,
+      dated 12 December 2026, on Lean 4.30.0-rc2. This repository ports that
+      development to two proof modules and supplies a separate comparison
+      interface. The digest identifies the original proof file for this
+      manuscript. No separate repository is required.
+status:
+  scope: >-
+    The project proves Theorems 1.1–1.3 in arbitrary universes.
+    Theorem 1.2 has two interfaces. The third-iterate equivalence uses
+    conditionally multiplicative maps. Theorems 1.2 and 1.3 cover both map
+    conventions. The two compared structures supply meet-cpo data on specified
+    orders. The remaining lemmas support these results. No claim is made
+    about item-by-item coverage of the exposition or historical priority.
+    The case of two iterations is left open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: other
+      models: ["ChatGPT Astra6.3"]
+      framework: "ChatGPT"
+      tool_setup: "AI assistance in producing the original Lean proofs, as reported by the author."
+    - method: agent
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Adaptation to Lean 4.35.0 and Mathlib, separation into proof modules,
+        preparation of Challenge, source comparison, local verification,
+        metadata and documentation. The interface and some compatibility
+        edits build on our earlier packaging of this project.
+  notes: >-
+    Yuxu Chen supplied the manuscript and proof development and confirmed
+    authorship, maintenance, the original AI tool and licensing. Codex
+    agents also reviewed the submitted interfaces against the source.
+    No time or cost estimates are available for the original development.
+fidelity:
+  divergences: >-
+    No known change to the hypotheses or conclusions of the three selected
+    results. The equivalence in Theorem 1.1 is written in reverse order.
+    Theorem 1.3 gives the explicit witness Ladder. Its two first spaces
+    are order-isomorphic via firstIso. MinimumEnd (End Ladder) uses this
+    common first level. Cardinal lower bounds are expressed by injections.
+    Some supporting lemmas have specialized interfaces. For Lemma 3.4,
+    regular_box proves Good X, which provides algebraicity, the binary
+    minimal-upper-bound property and finite principal ideals of compacts.
+    It does not separately assert countability of the compact elements.
+    The comparison covers the main results and does not assert that every
+    intermediate statement is separately formalized.
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI Codex (AI-assisted statement review)"]
+  notes: >-
+    An independent agent checked the main definitions, quantifiers,
+    the two cases of the third-iterate proof, the category interfaces and
+    the concrete example against the manuscript and original Lean file.
+    Independent human mathematical review is pending.
+alignment:
+  namespace: StableBifiniteness
+  statements:
+    - source: "Theorem 1.1"
+      lean: StableBifiniteness.third_iff
+      module: Solution
+      status: proved
+      note: "ω-algebraicity of End applied three times characterizes membership in SB."
+    - source: "Theorem 1.2"
+      lean: StableBifiniteness.amadio_curien
+      module: Solution
+      status: proved
+      note: "Greatest object class, using terminal objects, products and exponentials."
+    - source: "Theorem 1.2"
+      lean: StableBifiniteness.amadio_curien_mathlib
+      module: Solution
+      status: proved
+      note: "Equivalent Mathlib formulation with a cartesian tensor and right adjoints."
+    - source: "Theorem 1.3"
+      lean: StableBifiniteness.OneStep.one_step
+      module: Solution
+      status: proved
+      note: "Ladder and its first and second endomorphism spaces."
+    - source: "Meet-cpo structure of the stable map space"
+      lean: StableBifiniteness.Hom.space
+      module: Solution.Foundation
+      status: proved
+      note: "Pointwise directed suprema and compatible meets in the fixed stable order."
+    - source: "Theorem 1.3, meet-cpo structure on the witness"
+      lean: StableBifiniteness.OneStep.meetCpo
+      module: Solution
+      status: proved
+      note: "The fixed incidence order has bottom, compatible meets and attained directed suprema."
+acknowledgements: "The proofs use Lean 4 and Mathlib. The mathematical sources and automated tools are listed above."
