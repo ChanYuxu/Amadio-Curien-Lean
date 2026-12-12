@@ -8,10 +8,10 @@ public import Solution.Foundation
 The Amadio–Curien problem and the third stable endomorphism space
 
 Main results in namespace StableBifiniteness.
-* Theorem 1.1   third_iff
-* Theorem 1.2   amadio_curien, amadio_curien_mathlib
-* Theorem 1.3   OneStep.one_step
-* Section 11    OneStep.compact_classification, OneStep.second_codes
+* Third-iterate criterion — `third_iff`
+* Largest subcategory — `amadio_curien`, `amadio_curien_mathlib`
+* Counterexample for one iteration — `OneStep.one_step`
+* Compact elements of the iterated endomorphism spaces — `OneStep.compact_classification`, `OneStep.second_codes`
 
 Solution.Foundation develops the order theory, stable maps and finite tests.
 This module proves the three-iterate criterion, its categorical consequence
@@ -1625,7 +1625,7 @@ theorem next [Cpo X] (r : Realized C X) (h : FullCCC m C) : Realized C (End X) :
 
 end Realized
 
-/-- The containment half of Theorem 1.2, for both conventions. -/
+/-- Under either convention every object of a full CCC of ω-algebraic meet-cpos belongs to SB. -/
 theorem FullCCC.contained (h : FullCCC m C) (a : C A) : SB A := by
   have s : Realized C A := ⟨A,a,⟨OrderIso.refl _⟩⟩
   exact three_iterates (((s.next h).next h).next h |>.omega h)
@@ -2895,7 +2895,7 @@ open Ladder Set
 
 variable {X : Type u} [PartialOrder X]
 
-/-- Def. 12.4.9. Take all minimal upper bounds of finite subsets of the
+/-- Amadio and Curien, Def. 12.4.9. Take all minimal upper bounds of finite subsets of the
 downward closure. The empty subset is admitted. -/
 def mubDown (A : Set X) : Set X :=
   {x | ∃ F : Set X, F.Finite ∧ (∀ z ∈ F, ∃ y ∈ A, z ≤ y) ∧
@@ -2988,7 +2988,7 @@ theorem many_second : ManyCompacts (End (End Ladder.{u})) ∧
       ⟨⟨fun H => ⟨⟨f H,a H⟩,compact_minimum _ (c H)⟩,
         fun _ _ e => i (congrArg Subtype.val (congrArg Subtype.val e))⟩⟩⟩
 
-/-- Theorem 1.3. D₁ is the common ordered carrier of the first two conventions. -/
+/-- The ladder has an ω-algebraic first space under both conventions and fails stable bifiniteness. -/
 theorem one_step :
     Countable Ladder.{u} ∧ Omega Ladder.{u} ∧ HeightTwo Ladder.{u} ∧
     (∀ x : Ladder.{u}, Compact x ∧ (Iic x).Finite) ∧

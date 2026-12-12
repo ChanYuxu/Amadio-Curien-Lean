@@ -132,7 +132,7 @@ def StableBifinite (D : Type u) [PartialOrder D] [Cpo D] :=
 /-- A countably based stable bifinite. -/
 def SB (D : Type u) [PartialOrder D] [Cpo D] := Omega D ∧ StableBifinite D
 
-/-- Theorem 1.1. The third iterate detects exactly the countably based stable bifinites. -/
+/-- The third iterate detects exactly the countably based stable bifinites. -/
 theorem third_iff {D : Type u} [PartialOrder D] [Cpo D] :
     Omega (End (End (End D))) ↔ SB D := by sorry
 
@@ -204,7 +204,7 @@ structure CCCData (m : Convention) (C : ClassOf.{u}) where
 /-- A cartesian closed full subcategory whose objects are all ω-algebraic. -/
 def FullCCC (m : Convention) (C : ClassOf.{u}) : Prop := (∀ X, C X → Omega X) ∧ Nonempty (CCCData m C)
 end
-/-- Theorem 1.2. The greatest full cartesian closed subcategory for either convention. -/
+/-- SB is the largest cartesian closed full subcategory under either convention. -/
 theorem amadio_curien (m : Convention) :
     IsGreatest {C : ClassOf.{u} | FullCCC m C} StableObjects := by sorry
 
@@ -231,7 +231,7 @@ def MathlibCCC (m : Convention) (C : ClassOf.{u}) : Prop :=
   (∀ X, C X → Omega X) ∧
     ∃ t : CartesianMonoidalCategory (Member m C),
       Nonempty (@MonoidalClosed (Member m C) _ t.toMonoidalCategory)
-/-- Theorem 1.2 in Mathlib, allowing any cartesian monoidal structure. -/
+/-- The largest-subcategory result for any cartesian monoidal structure in Mathlib. -/
 theorem amadio_curien_mathlib (m : Convention) :
     IsGreatest {C : ClassOf.{u} | MathlibCCC m C} StableObjects := by sorry
 
@@ -268,7 +268,7 @@ abbrev MinimumHom (X : Type u) (Y : Type v) [PartialOrder X] [PartialOrder Y] [C
 /-- The endomorphism space for the least-input convention. -/
 abbrev MinimumEnd (X : Type u) [PartialOrder X] [Cpo X] := MinimumHom X X
 variable {X : Type u} [PartialOrder X]
-/-- Def. 12.4.9. Take all minimal upper bounds of finite subsets of the
+/-- Amadio and Curien, Def. 12.4.9. Take all minimal upper bounds of finite subsets of the
 downward closure. The empty subset is admitted. -/
 def mubDown (A : Set X) : Set X :=
   {x | ∃ F : Set X, F.Finite ∧ (∀ z ∈ F, ∃ y ∈ A, z ≤ y) ∧
@@ -285,7 +285,7 @@ def HeightTwo (X : Type u) [PartialOrder X] : Prop :=
 /-- An injection of the power set of the naturals into the compact elements. -/
 def ManyCompacts (X : Type u) [PartialOrder X] : Prop := Nonempty (Set ℕ ↪ {x : X // Compact x})
 
-/-- Theorem 1.3. Both conventions yield the same ω-algebraic first space on the ladder.
+/-- The two first spaces of the ladder are order-isomorphic and ω-algebraic.
 Both second spaces have at least continuum many compacts. The ladder fails (MI)∞. -/
 theorem one_step :
     Countable Ladder.{u} ∧ Omega Ladder.{u} ∧ HeightTwo Ladder.{u} ∧

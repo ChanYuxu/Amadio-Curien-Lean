@@ -23,7 +23,7 @@ set_option autoImplicit false
 /-! ## StableBifiniteness.Order -/
 section
 /-!
-Finite local order arguments for Sections 2–5. The set K is kept on the
+Finite local order arguments. The set K is kept on the
 ambient carrier. This avoids changing the order when a new bottom is chosen.
 -/
 
@@ -443,7 +443,7 @@ end
 /-! ## StableBifiniteness.Reach -/
 section
 /-!
-An implication implies inclusion of interval classes (Lemma 4.1).
+An implication yields an inclusion of interval classes.
 At each vertex take the largest derivable upper entry. The edge equations
 follow by restriction and this local maximality.
 -/
@@ -1334,7 +1334,7 @@ end Retract
 abbrev End (X : Type u) [PartialOrder X] [Cpo X] := X ⇒ₛ X
 
 /-- A stable subidentity with finite principal ideal fixing a prescribed
-finite family of compact arguments, as in Lemma 3.1. -/
+finite family of compact arguments. -/
 def Approx (X : Type u) [PartialOrder X] [Cpo X] : Prop :=
   ∀ S : Set X, S.Finite → (∀ a ∈ S, Compact a) →
   ∃ P : End X, P ≤ Hom.ident X ∧ (Iic P).Finite ∧ ∀ a ∈ S, P a = a
@@ -2390,7 +2390,7 @@ end
 
 /-! ## StableBifiniteness.Box -/
 noncomputable section
-/-! The interval object and the order inside its principal ideals (Lemma 3.3). -/
+/-! The interval object and the order inside its principal ideals. -/
 universe u
 namespace StableBifiniteness
 open Set
@@ -2597,8 +2597,8 @@ end
 /-! ## StableBifiniteness.Descent -/
 section
 /-!
-The finite descent in Proposition 5.1. No choice of an infinite path is
-needed. First minimize the represented colors, then maximize the set
+Finite descent avoids choosing an infinite path.
+First minimize the represented colors, then maximize the set
 of already consumed representatives of a fixed maximal color.
 -/
 
@@ -2776,8 +2776,8 @@ end
 /-! ## StableBifiniteness.Obstruction -/
 section
 /-!
-The maximal-class obstruction from Section 5. Instead of choosing a
-minimal down-set of irreducibles, maximize the intersection of two
+The maximal-class obstruction.
+Maximize the intersection of two
 different low sections, keeping the first maximal one fixed.
 -/
 
@@ -2959,7 +2959,7 @@ section
 /-!
 Relative classes inside a maximal original class are singletons.
 In a one-vertex lattice a maximal element avoiding j supplies all
-implications required for the proof of primality (Lemma 5.3).
+implications required for the proof of primality.
 -/
 
 universe u
@@ -3050,7 +3050,7 @@ theorem top_of_no_mixed (cl : Closed b.zero B₀) (sub : B₀ ⊆ b.K)
     ⟨hq, Set.Subset.antisymm (mx.2 ⟨q,hq,rfl⟩ le) le⟩
   exact inj qr hp (Set.Subset.antisymm (mp qr e) e)
 
-/-- Proposition 5.1 before changing labels by the converters of Lemma 4.1. -/
+/-- An infinite closure yields a mixed implication before relabelling. -/
 theorem mixed_of_infinite (cl : Closed b.zero B₀) (sub : B₀ ⊆ b.K)
     (gen : Generated b.zero B₀) (sparse : Sparse b) (few : FewColors b)
     (h : B₀.Infinite) : Mixed b B₀ := by
@@ -3181,8 +3181,8 @@ theorem uniformity (hp : p ∈ Roles c B) (hq : q ∈ Roles c B)
     · exact gs j
     · exact le_rfl
 
-/-- The statement of Proposition 5.1 with the two finiteness lemmas of
-Section 3 and the order-theoretic consequences of M and I as inputs. -/
+/-- A binary implication follows from an infinite closure under the
+sparsity and finite-color hypotheses. -/
 theorem binary_of_infinite (cl : Closed b.zero B) (sub : B ⊆ b.K)
     (gen : Generated b.zero B) (sparse : Sparse b) (few : FewColors b)
     (h : B.Infinite) : ∃ r ∈ Roles b.zero B, Binary b.toMeets b.zero B r := by
@@ -3307,8 +3307,8 @@ theorem few_of_box (good : Good X) (ap : ApproxAt (Box X)) :
   rintro _ ⟨p,hp,rfl⟩
   exact ⟨Derived c B p,derived_part cl hp,(cls_from_derived cl hp).symm⟩
 
-/-- Proposition 5.1 with the two finiteness inputs now discharged from
-their function-space hypotheses. -/
+/-- The first two endomorphism spaces supply the finiteness hypotheses
+needed to construct a binary implication. -/
 theorem binary_from_types (good : Good X)
     (e1 : Algebraic (End X)) (i1 : Finitary (End X))
     (e2 : Algebraic (End (End X))) (i2 : Finitary (End (End X)))
@@ -3427,7 +3427,7 @@ end
 
 /-! ## StableBifiniteness.Three -/
 noncomputable section
-/-! Section 6. The abstract three-atom conditions and the rectangle of tests. -/
+/-! The abstract three-atom conditions and the rectangle of tests. -/
 universe u v
 namespace StableBifiniteness
 open Set
@@ -5666,7 +5666,7 @@ end
 
 /-! ## StableBifiniteness.Actions -/
 noncomputable section
-/-! The three independent operations on fixed steps of Section 6. -/
+/-! The three independent operations on fixed steps. -/
 universe u v
 namespace StableBifiniteness
 open Set
@@ -5940,7 +5940,7 @@ end
 /-! ## StableBifiniteness.Chains -/
 noncomputable section
 /-! Countability excludes all infinite chains of compacts below one compact.
-This proves both chain conditions of Lemma 2.2 at the same time. -/
+This gives both the ascending and descending chain conditions. -/
 universe u
 namespace StableBifiniteness
 open Set
@@ -6280,7 +6280,7 @@ end
 
 /-! ## StableBifiniteness.Finitary -/
 noncomputable section
-/-! The two-level maps giving the finite antichain implication in Section 2. -/
+/-! The two-level maps giving the finite antichain implication. -/
 universe u
 namespace StableBifiniteness
 open Set
@@ -6849,7 +6849,7 @@ end
 /-! ## StableBifiniteness.Minimum -/
 noncomputable section
 /-! The two conventions for stability.  Minimum inputs are quantified
-over all requests, including noncompact ones (Definition 12.2.1). -/
+over all requests, including noncompact ones (Amadio and Curien, Definition 12.2.1). -/
 universe u v w
 namespace StableBifiniteness
 open Set
@@ -6933,7 +6933,7 @@ theorem least_compact (f : X ⇒ₛ Y) (alg : Algebraic X) (dcc : CompactDCC X)
   have ca := cm.trans (Cpo.m.l ax tx)
   exact (mn ⟨k,ca.trans ax,bc⟩ ca).trans (cm.trans (Cpo.m.r ax tx))
 
-/-- Proposition 12.2.3, in the direction used to identify the two full categories. -/
+/-- Amadio and Curien, Proposition 12.2.3, in the direction used to identify the two full categories. -/
 theorem least_of_dcc (a : Algebraic X) (b : Algebraic Y) (d : CompactDCC X) (f : X ⇒ₛ Y) :
     LeastInputs f.val := by
   intro x y h

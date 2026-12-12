@@ -1,18 +1,16 @@
 version: "v0.4"
 project:
   name: "The Amadio–Curien problem and the third stable endomorphism space"
-  description: >-
-    For a pointed meet-cpo D, iterate the space of Scott-continuous endomaps
-    preserving compatible binary meets, ordered by Berry's stable order.
-    The third iterate is ω-algebraic exactly when D is ω-algebraic and
-    stably bifinite. The countably based stable bifinites form the greatest
-    cartesian closed full subcategory of the ω-algebraic meet-cpos, both for
-    these maps and for maps with least inputs. A countable bounded-complete
-    example of height two fails stable bifiniteness and the finite closure
-    condition (MI)∞, yet its first endomorphism space is ω-algebraic.
-    Under both conventions its second space has at least continuum many
-    compact elements. Whether the second iterate suffices for the
-    characterization remains open here.
+  description: |-
+    In 1991, Roberto Amadio asked whether the category SB of countably based stable bifinites is the largest cartesian closed full subcategory of the ω-algebraic meet-cpos with stable maps. Amadio and Pierre-Louis Curien posed the question again in their 1998 book Domains and Lambda-Calculi.
+
+    Zhang and Jiang (2005) showed that in every domain belonging to such a cartesian closed subcategory, each compact element has only finitely many elements below it. Xi, He and Yang (2017) and Xi, Yang and Kou (2018) established the maximality of SB. This ruled out proper extensions of SB but left open the possibility of a cartesian closed full subcategory incomparable with SB.
+
+    This Lean 4 formalization answers the original question affirmatively. Every such subcategory is contained in SB, both for conditionally multiplicative maps and for stable maps defined by least inputs.
+
+    The key is to construct a finite test from the domain D itself. For a pointed meet-cpo D, set D₀ = D and let Dₙ₊₁ be the space of Scott-continuous endomaps of Dₙ that preserve compatible binary meets, ordered by Berry’s stable order. Then D belongs to SB if and only if D₃ is ω-algebraic.
+
+    A countable example of height two shows why one iteration is insufficient. Under both conventions, D₁ is ω-algebraic even though D is not stably bifinite, and D₂ has at least continuum many compact elements. The argument leaves open whether two iterations suffice.
   authors: ["Yuxu Chen"]
   responsible_maintainers: ["Yuxu Chen"]
   license: "Apache-2.0"
@@ -22,19 +20,17 @@ classification:
   arxiv: ["math.CT", "cs.LO"]
   msc2020: ["06B35", "18D15", "68Q55"]
 sources:
-  - title: "The Amadio–Curien problem"
+  - title: "The Amadio–Curien problem, the third-iterate criterion and a one-step counterexample"
     authors: ["Yuxu Chen"]
-    type: paper
-    relationship: formalizes
-    id: "sha256:5fd88d6feadd54b5c4688aa77f2ee82440493b767ebee2b1db2fb8c9aa1fa8f6"
-    location: "Unpublished three-iterate manuscript, 12 December 2026, Theorems 1.1, 1.2 and 1.3"
+    type: original-proof
+    relationship: other
+    location: "Challenge.lean, Solution.lean and Solution/Foundation.lean"
     note: >-
-      The identifier is the SHA-256 of the author's TeX source. The manuscript is
-      private and cannot be inspected from this repository. The mathematical
-      statements and their definitions are given in Challenge.lean.
-    author_endorsement: participated
-  - title: "Bifinite Domains: Stable Case"
+      This Lean development presents the results. The references below give
+      the problem, the two conventions for stable maps and earlier partial results.
+  - title: "Bifinite domains: Stable case"
     authors: ["Roberto M. Amadio"]
+    id: "https://doi.org/10.1007/BFb0013454"
     type: paper
     relationship: background
     location: "Category Theory and Computer Science, LNCS 530 (1991), 16–33"
@@ -53,6 +49,13 @@ sources:
     relationship: background
     location: "Information and Computation 202 (2005), 87–103"
     note: "Earlier necessary conditions on compact elements."
+  - title: "On the largest Cartesian closed category of stable domains"
+    authors: ["Xiaoyong Xi", "Qingyu He", "Lingyun Yang"]
+    id: "https://doi.org/10.1016/j.tcs.2017.01.024"
+    type: paper
+    relationship: background
+    location: "Theoretical Computer Science 669 (2017), 22–32"
+    note: "Maximality of SB using a finite nondistributive poset."
   - title: "A partial solution to an open problem of Amadio and Curien"
     authors: ["Xiaoyong Xi", "Jinbo Yang", "Hui Kou"]
     id: "https://doi.org/10.1016/j.ic.2018.04.003"
@@ -64,20 +67,18 @@ related_formalizations:
   - id: "sha256:dbc6558f9f18842c8cf70d5fc4bf16660dbe1b5ebe463c1d1359334c80906989"
     relationship: adapts
     note: >-
-      The author's single-file Lean development AmadioCurien.lean,
-      dated 12 December 2026, on Lean 4.30.0-rc2. This repository ports that
-      development to two proof modules and supplies a separate comparison
-      interface. The digest identifies the original proof file for this
-      manuscript. No separate repository is required.
+      This is the SHA-256 of Yuxu Chen's earlier single-file Lean development,
+      AmadioCurien.lean (12 December 2026, Lean 4.30.0-rc2). The present version
+      ports the same proofs to Lean 4.35.0, splits them into two modules and
+      adds a separate comparison interface.
 status:
   scope: >-
-    The project proves Theorems 1.1–1.3 in arbitrary universes.
-    Theorem 1.2 has two interfaces. The third-iterate equivalence uses
-    conditionally multiplicative maps. Theorems 1.2 and 1.3 cover both map
-    conventions. The two compared structures supply meet-cpo data on specified
-    orders. The remaining lemmas support these results. No claim is made
-    about item-by-item coverage of the exposition or historical priority.
-    The case of two iterations is left open.
+    The third-iterate criterion uses conditionally multiplicative maps.
+    The largest-subcategory theorem and the one-step counterexample cover
+    both conventions for stable maps. The category theorem has two interfaces.
+    The two compared structures supply meet-cpo data on fixed orders.
+    All results allow arbitrary carrier universes. Whether the second iterate
+    suffices remains open here. No claim of historical priority is made.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -91,55 +92,48 @@ automation:
       models: ["GPT-6"]
       framework: "OpenAI Codex"
       tool_setup: >-
-        Adaptation to Lean 4.35.0 and Mathlib, separation into proof modules,
-        preparation of Challenge, source comparison, local verification,
-        metadata and documentation. The interface and some compatibility
-        edits build on our earlier packaging of this project.
+        Port to Lean 4.35.0 and Mathlib, separation into proof modules,
+        preparation of Challenge.lean, comparison with the earlier Lean
+        development, verification, metadata and documentation.
   notes: >-
-    Yuxu Chen supplied the manuscript and proof development and confirmed
-    authorship, maintenance, the original AI tool and licensing. Codex
-    agents also reviewed the submitted interfaces against the source.
-    No time or cost estimates are available for the original development.
+    Yuxu Chen provided the Lean development and confirmed authorship,
+    maintenance, the original AI tool and licensing. No time or cost
+    estimates are available for the original development.
 fidelity:
   divergences: >-
-    No known change to the hypotheses or conclusions of the three selected
-    results. The equivalence in Theorem 1.1 is written in reverse order.
-    Theorem 1.3 gives the explicit witness Ladder. Its two first spaces
-    are order-isomorphic via firstIso. MinimumEnd (End Ladder) uses this
-    common first level. Cardinal lower bounds are expressed by injections.
-    Some supporting lemmas have specialized interfaces. For Lemma 3.4,
-    regular_box proves Good X, which provides algebraicity, the binary
-    minimal-upper-bound property and finite principal ideals of compacts.
-    It does not separately assert countability of the compact elements.
-    The comparison covers the main results and does not assert that every
-    intermediate statement is separately formalized.
+    No known change to the mathematical hypotheses or conclusions of the
+    main results in the port. The ladder example identifies the two first
+    spaces by the order isomorphism OneStep.firstIso. The least-input
+    second space uses this common first level, MinimumEnd (End Ladder).
+    The lower bounds on the number of compact elements are injections
+    from the power set of the natural numbers.
 review:
   status: agent-reviewed
   reviewers: ["OpenAI Codex (AI-assisted statement review)"]
   notes: >-
     An independent agent checked the main definitions, quantifiers,
     the two cases of the third-iterate proof, the category interfaces and
-    the concrete example against the manuscript and original Lean file.
+    the concrete example against the original Lean file.
     Independent human mathematical review is pending.
 alignment:
   namespace: StableBifiniteness
   statements:
-    - source: "Theorem 1.1"
+    - source: "The third stable endomorphism space"
       lean: StableBifiniteness.third_iff
       module: Solution
       status: proved
       note: "ω-algebraicity of End applied three times characterizes membership in SB."
-    - source: "Theorem 1.2"
+    - source: "The largest cartesian closed full subcategory"
       lean: StableBifiniteness.amadio_curien
       module: Solution
       status: proved
       note: "Greatest object class, using terminal objects, products and exponentials."
-    - source: "Theorem 1.2"
+    - source: "The Amadio–Curien problem in Mathlib’s category theory framework"
       lean: StableBifiniteness.amadio_curien_mathlib
       module: Solution
       status: proved
       note: "Equivalent Mathlib formulation with a cartesian tensor and right adjoints."
-    - source: "Theorem 1.3"
+    - source: "A counterexample to the one-step criterion"
       lean: StableBifiniteness.OneStep.one_step
       module: Solution
       status: proved
@@ -149,7 +143,7 @@ alignment:
       module: Solution.Foundation
       status: proved
       note: "Pointwise directed suprema and compatible meets in the fixed stable order."
-    - source: "Theorem 1.3, meet-cpo structure on the witness"
+    - source: "Meet-cpo structure of the ladder"
       lean: StableBifiniteness.OneStep.meetCpo
       module: Solution
       status: proved

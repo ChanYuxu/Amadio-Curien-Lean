@@ -2,14 +2,35 @@
 
 **Yuxu Chen** · Lean 4.35.0 · Mathlib v4.35.0 · [Apache-2.0](LICENSE)
 
-Which ω-algebraic meet-cpos can occur together in a cartesian closed full
-subcategory with stable maps? The greatest such class consists of the
-countably based stable bifinites. Membership can be tested on a single
-function space, the third iterated stable endomorphism space. The example
-in Theorem 1.3 rules out a single iteration. Whether two suffice remains
-open in this work.
+## The Amadio–Curien problem
 
-[Statements](Challenge.lean) · [Main proofs](Solution.lean) · [Foundations](Solution/Foundation.lean) · [Comparison targets](comparator.json) · [Sources and disclosures](formalization.yaml)
+In 1991, [Roberto Amadio](https://doi.org/10.1007/BFb0013454) asked whether the
+countably based stable bifinites form the **largest cartesian closed full
+subcategory** of the ω-algebraic meet-cpos with stable maps. Amadio and
+Pierre-Louis Curien posed the question again in [*Domains and Lambda-Calculi*](https://doi.org/10.1017/CBO9780511983504.014)
+(1998, §12.4, after Exercise 12.4.11). Write `SB` for the countably based stable bifinites.
+
+**This Lean 4 development proves that the answer is yes.** For both
+conventions on stable maps, every such subcategory is contained in `SB`.
+The proof gives a test for membership using just the third iterated
+endomorphism space of a single domain.
+
+[Statements](Challenge.lean) · [Proofs](Solution.lean) · [Foundations](Solution/Foundation.lean) · [Comparison targets](comparator.json) · [Sources and disclosures](formalization.yaml)
+
+### From maximality to the largest subcategory
+
+[Zhang and Jiang (2005)](https://doi.org/10.1016/j.ic.2005.06.001) proved a
+necessary finiteness condition. In every domain in such a subcategory, each
+compact element has only finitely many elements below it.
+[Xi, He and Yang (2017)](https://doi.org/10.1016/j.tcs.2017.01.024) and
+[Xi, Yang and Kou (2018)](https://doi.org/10.1016/j.ic.2018.04.003) established
+the maximality of `SB`. They used particular finite domains as tests, including
+the five-element diamond lattice in the 2018 result.
+
+Maximality rules out a proper extension of `SB`. Could a cartesian closed
+full subcategory omit the test domain and contain an object outside `SB`?
+The proof here constructs the finite test it needs from that object itself.
+This gives the containment for every candidate subcategory.
 
 ## Conventions
 
@@ -35,14 +56,16 @@ as a subtype of the maps preserving compatible meets.
 
 All names below are in `StableBifiniteness`. The carrier universe is arbitrary.
 
-| Manuscript | Lean declaration | Claim |
-| --- | --- | --- |
-| 1.1 | `third_iff` | For every pointed meet-cpo $D$, $D_3$ is ω-algebraic if and only if $D$ belongs to `SB`. The iteration uses compatible-meet preservation. |
-| 1.2 | `amadio_curien` | For either arrow convention, `SB` itself has a terminal object, binary products and exponentials and contains every full subcategory of ω-algebraic meet-cpos with those properties. |
-| 1.2 | `amadio_curien_mathlib` | The same greatest-class assertion using Mathlib's cartesian monoidal structures with right adjoints to tensoring. The choice of cartesian structure is unrestricted. |
-| 1.3 | `OneStep.one_step` | The countable bounded-complete ladder below separates ω-algebraicity of the first space from stable bifiniteness under both conventions. |
+| Lean declaration | Claim |
+| --- | --- |
+| [`third_iff`](Challenge.lean#L136) | For every pointed meet-cpo $D$, $D_3$ is ω-algebraic if and only if $D$ belongs to `SB`. The iteration uses compatible-meet preservation. |
+| [`amadio_curien`](Challenge.lean#L208) | For either arrow convention, `SB` has a terminal object, binary products and exponentials and contains every full subcategory of ω-algebraic meet-cpos with those properties. |
+| [`amadio_curien_mathlib`](Challenge.lean#L235) | The same assertion in Mathlib, allowing any cartesian monoidal structure with right adjoints to tensoring. |
+| [`OneStep.one_step`](Challenge.lean#L290) | A countable bounded-complete meet-cpo of height two has an ω-algebraic first space under both conventions and fails stable bifiniteness. |
 
-The ladder of Section 11 has a bottom element, points indexed by natural
+### Why one iteration is insufficient
+
+The ladder `OneStep.Ladder` has a bottom element, points indexed by natural
 numbers and lines. Line $n$ lies above the points numbered $n\bmod 2$, $n+2$ and
 $n+3$. The longest chains have two strict steps. Every element is compact
 and has a finite principal ideal. Some finite set of compacts has infinite
@@ -54,18 +77,16 @@ Every first-level endomap of the ladder has least inputs.
 On this common first space, the proof embeds the power set of the naturals
 into the compact elements of each second space, `End (End Ladder)` and
 `MinimumEnd (End Ladder)`. This gives a lower bound of continuum in each case.
+Whether two iterations suffice for the characterization remains open here.
 
 ## What to check
 
-The problem appears in Amadio and Curien, [*Domains and Lambda-Calculi*,
-Chapter 12](https://doi.org/10.1017/CBO9780511983504.014), §12.4, after
-Exercise 12.4.11. Earlier work by [Xi, Yang and Kou](https://doi.org/10.1016/j.ic.2018.04.003)
-studied the case with the diamond lattice present. Here the containment
-argument applies to every candidate class, including classes omitting that
-lattice. In Section 10, `FullCCC.contained` applies `Realized.next` three
-times to recover the successive endomorphism spaces up to order isomorphism.
+For an object $D$ of a candidate subcategory, [`FullCCC.contained`](Solution.lean#L1629)
+applies `Realized.next` three times. This recovers each successive endomorphism
+space up to order isomorphism inside the subcategory. In particular, $D_3$
+is ω-algebraic.
 
-For Theorem 1.1, `three_iterates` starts from the ω-algebraicity of $D_3$.
+The proof of [`three_iterates`](Solution.lean#L1551) starts from this last fact.
 Repeated use of `omega_down` gives the corresponding property at the lower
 levels. To show that the closure of any finite set of compact elements
 is finite, the proof splits according to whether $D$ has a finite
@@ -120,14 +141,15 @@ declarations. The registry performs its own verification and automated review.
 
 ## Provenance
 
-The source is Yuxu Chen’s unpublished manuscript *The Amadio–Curien
-problem* (snapshot of 12 December 2026, Theorems 1.1–1.3).
-The author’s accompanying Lean 4.30.0-rc2 development is ported here
-to Lean 4.35.0. The proof file was split at the start of the arguments
-on inheritance and retractions. The metadata identifies the private
-manuscript and original Lean file by SHA-256. The scope is the three
-main results. Novelty and priority have not been independently established.
+Yuxu Chen presents these results in Lean 4. The statements and definitions
+are in [Challenge.lean](Challenge.lean). The proofs are in
+[Solution.lean](Solution.lean) and [Solution/Foundation.lean](Solution/Foundation.lean).
+The references above give the historical background. The project makes no
+claim of priority.
 
-The author reports using ChatGPT Astra6.3 for the original Lean proofs.
-OpenAI Codex assisted with the port, interface checks and packaging.
+This repository ports the author's earlier single-file Lean development
+from Lean 4.30.0-rc2 to Lean 4.35.0. The original Lean file is identified
+by its SHA-256 in [formalization.yaml](formalization.yaml). The author
+reports using ChatGPT Astra6.3 for the original Lean proofs. OpenAI Codex
+assisted with the port, comparison interface, checks and documentation.
 Independent human mathematical review is pending.
